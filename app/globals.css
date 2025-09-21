@@ -1,0 +1,503 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.04 0.02 270);
+  --foreground: oklch(0.99 0.01 60);
+  --card: oklch(0.07 0.03 270);
+  --card-foreground: oklch(0.99 0.01 60);
+  --popover: oklch(0.07 0.03 270);
+  --popover-foreground: oklch(0.99 0.01 60);
+  /* Enhanced cosmic cyan for better visibility */
+  --primary: oklch(0.75 0.28 195);
+  --primary-foreground: oklch(0.04 0.02 270);
+  /* Enhanced nebula purple */
+  --secondary: oklch(0.62 0.38 270);
+  --secondary-foreground: oklch(0.99 0.01 60);
+  --muted: oklch(0.14 0.02 270);
+  --muted-foreground: oklch(0.68 0.05 270);
+  --accent: oklch(0.68 0.28 160);
+  --accent-foreground: oklch(0.04 0.02 270);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0.01 60);
+  --border: oklch(0.2 0.05 270);
+  --input: oklch(0.16 0.03 270);
+  --ring: oklch(0.75 0.28 195);
+  --chart-1: oklch(0.75 0.28 195);
+  --chart-2: oklch(0.62 0.38 270);
+  --chart-3: oklch(0.68 0.28 160);
+  --chart-4: oklch(0.78 0.22 45);
+  --chart-5: oklch(0.63 0.32 330);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.07 0.02 270);
+  --sidebar-foreground: oklch(0.99 0.01 60);
+  --sidebar-primary: oklch(0.75 0.28 195);
+  --sidebar-primary-foreground: oklch(0.04 0.02 270);
+  --sidebar-accent: oklch(0.14 0.02 270);
+  --sidebar-accent-foreground: oklch(0.99 0.01 60);
+  --sidebar-border: oklch(0.2 0.05 270);
+  --sidebar-ring: oklch(0.75 0.28 195);
+  /* Enhanced cosmic color variables */
+  --cosmic: oklch(0.75 0.28 195);
+  --stellar: oklch(0.78 0.22 45);
+  --nebula: oklch(0.62 0.38 270);
+  --quantum: oklch(0.68 0.28 160);
+}
+
+.dark {
+  --background: oklch(0.05 0.02 270);
+  --foreground: oklch(0.98 0.01 60);
+  --card: oklch(0.08 0.03 270);
+  --card-foreground: oklch(0.98 0.01 60);
+  --popover: oklch(0.08 0.03 270);
+  --popover-foreground: oklch(0.98 0.01 60);
+  --primary: oklch(0.71 0.25 195);
+  --primary-foreground: oklch(0.05 0.02 270);
+  --secondary: oklch(0.58 0.35 270);
+  --secondary-foreground: oklch(0.98 0.01 60);
+  --muted: oklch(0.12 0.02 270);
+  --muted-foreground: oklch(0.65 0.05 270);
+  --accent: oklch(0.65 0.25 160);
+  --accent-foreground: oklch(0.05 0.02 270);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0.01 60);
+  --border: oklch(0.18 0.05 270);
+  --input: oklch(0.15 0.03 270);
+  --ring: oklch(0.71 0.25 195);
+  --chart-1: oklch(0.71 0.25 195);
+  --chart-2: oklch(0.58 0.35 270);
+  --chart-3: oklch(0.65 0.25 160);
+  --chart-4: oklch(0.75 0.2 45);
+  --chart-5: oklch(0.6 0.3 330);
+  --sidebar: oklch(0.08 0.02 270);
+  --sidebar-foreground: oklch(0.98 0.01 60);
+  --sidebar-primary: oklch(0.71 0.25 195);
+  --sidebar-primary-foreground: oklch(0.05 0.02 270);
+  --sidebar-accent: oklch(0.12 0.02 270);
+  --sidebar-accent-foreground: oklch(0.98 0.01 60);
+  --sidebar-border: oklch(0.18 0.05 270);
+  --sidebar-ring: oklch(0.71 0.25 195);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* Enhanced cosmic color utilities */
+  --color-cosmic: var(--cosmic);
+  --color-stellar: var(--stellar);
+  --color-nebula: var(--nebula);
+  --color-quantum: var(--quantum);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Added cosmic background pattern */
+    background-image: radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
+  }
+}
+
+/* Enhanced cosmic animations */
+@keyframes subtle-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 5px var(--color-cosmic);
+  }
+  50% {
+    text-shadow: 0 0 8px var(--color-cosmic);
+  }
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes holographic-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes nebula-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px var(--color-nebula), 0 0 40px var(--color-nebula), inset 0 0 20px rgba(99, 102, 241, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--color-nebula), 0 0 60px var(--color-nebula), 0 0 90px var(--color-nebula), inset 0 0 30px
+      rgba(99, 102, 241, 0.2);
+  }
+}
+
+/* Added floating particle animations */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-25px) translateX(15px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(-50px) translateX(-10px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(-25px) translateX(-20px) rotate(270deg);
+  }
+}
+
+@keyframes float-medium {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+  33% {
+    transform: translateY(-35px) translateX(20px) scale(1.3);
+  }
+  66% {
+    transform: translateY(-20px) translateX(-15px) scale(0.7);
+  }
+}
+
+@keyframes float-fast {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-30px) translateX(25px);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(180deg);
+  }
+}
+
+/* Added new animation classes */
+.animate-subtle-glow {
+  animation: subtle-glow 2s ease-in-out;
+}
+
+.animate-gentle-float {
+  animation: gentle-float 4s ease-in-out infinite;
+}
+
+.animate-holographic-shimmer {
+  animation: holographic-shimmer 2s linear infinite;
+}
+
+.animate-nebula-glow {
+  animation: nebula-glow 4s ease-in-out infinite alternate;
+}
+
+/* Added particle animation classes */
+.animate-float-slow {
+  animation: float-slow linear infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium linear infinite;
+}
+
+.animate-float-fast {
+  animation: float-fast linear infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle ease-in-out infinite;
+}
+
+/* Enhanced glass morphism with cosmic effects */
+.glass-morphism {
+  background: rgba(6, 182, 212, 0.04);
+  backdrop-filter: blur(30px) saturate(200%);
+  border: 1px solid rgba(6, 182, 212, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 20px rgba(6, 182, 212, 0.05);
+}
+
+/* Enhanced neon effects with cosmic colors */
+.neon-border {
+  border: 2px solid var(--color-cosmic);
+  box-shadow: 0 0 20px var(--color-cosmic), inset 0 0 20px rgba(6, 182, 212, 0.1), 0 0 40px rgba(6, 182, 212, 0.3);
+}
+
+.neon-glow-static {
+  color: var(--color-cosmic);
+  text-shadow: 0 0 10px var(--color-cosmic), 0 0 20px var(--color-cosmic), 0 0 30px rgba(6, 182, 212, 0.5);
+}
+
+/* New cosmic color utilities */
+.text-cosmic {
+  color: var(--color-cosmic);
+}
+
+.text-stellar {
+  color: var(--color-stellar);
+}
+
+.text-nebula {
+  color: var(--color-nebula);
+}
+
+.text-quantum {
+  color: var(--color-quantum);
+}
+
+.text-professional {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.text-elegant {
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 1.6;
+}
+
+/* Enhanced gradient with cosmic theme */
+.bg-gradient-cosmic {
+  background: linear-gradient(
+    135deg,
+    var(--color-cosmic) 0%,
+    var(--color-nebula) 35%,
+    var(--color-quantum) 70%,
+    var(--color-stellar) 100%
+  );
+}
+
+/* Enhanced button animations and interactions */
+.btn-cosmic {
+  background: linear-gradient(135deg, var(--color-cosmic) 0%, var(--color-nebula) 100%);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--color-cosmic);
+}
+
+.btn-cosmic:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(6, 182, 212, 0.4), 0 5px 15px rgba(99, 102, 241, 0.2);
+}
+
+.btn-cosmic::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s;
+}
+
+.btn-cosmic:hover::before {
+  left: 100%;
+}
+
+.btn-professional {
+  background: linear-gradient(135deg, var(--color-cosmic) 0%, var(--color-nebula) 100%);
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.btn-professional:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(6, 182, 212, 0.3);
+}
+
+/* Holographic effect */
+.holographic {
+  background: linear-gradient(
+    45deg,
+    var(--color-cosmic),
+    var(--color-nebula),
+    var(--color-quantum),
+    var(--color-stellar)
+  );
+  background-size: 400% 400%;
+  animation: holographic-shimmer 3s ease-in-out infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+}
+
+.holographic::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--color-cosmic);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  z-index: -1;
+}
+
+/* Particle effects */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(0.5px);
+}
+
+/* Enhanced responsive design */
+@media (max-width: 768px) {
+  .glass-morphism {
+    backdrop-filter: blur(15px);
+    background: rgba(6, 182, 212, 0.05);
+  }
+
+  .neon-glow-static {
+    text-shadow: 0 0 3px var(--color-cosmic), 0 0 6px var(--color-cosmic);
+  }
+
+  .neon-border {
+    box-shadow: 0 0 15px var(--color-cosmic);
+  }
+}
+
+/* Enhanced scrollbar with cosmic theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-cosmic) 0%, var(--color-nebula) 100%);
+  border-radius: 5px;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-nebula) 0%, var(--color-quantum) 100%);
+}
+
+/* Legacy animation support */
+.animate-float {
+  animation: gentle-float 4s ease-in-out infinite;
+}
+
+.animate-float-up {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 1s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 1s ease-out forwards;
+}
+
+.animate-glow {
+  animation: nebula-glow 4s ease-in-out infinite alternate;
+}
+
+.animate-pulse-neon {
+  animation: subtle-glow 2s ease-in-out;
+}
+
+.animate-matrix-rain {
+  animation: gentle-float 4s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
